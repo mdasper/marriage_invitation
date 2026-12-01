@@ -367,15 +367,16 @@ document.getElementById('downloadIcsBtn')?.addEventListener('click', () => {
 
 // 8. Share on WhatsApp
 document.getElementById('shareWaBtn')?.addEventListener('click', () => {
-  const shareUrl = window.location.href.startsWith('http') ? `\n\nInvitation Link: ${window.location.href}` : '';
+  const inviteUrl = window.location.href.startsWith('http')
+    ? window.location.href
+    : 'https://marriageinvitation-neon.vercel.app/';
   const text =
-    `Bismillah-ir-Rahman-ir-Rahim\n` +
-    `*Kanmani Masala & Dall Mill* cordially invites you to the Nikah Ceremony of\n\n` +
-    `*H. Mohamed Hanifa* (S/o Mr. M. Hakkim)\n&\n*P. Parish Fathima* (D/o Mr. AP. Ismail)\n\n` +
-    `Date: Thursday, 24 December 2026\n` +
-    `Time: 10:00 AM - 12:00 PM\n` +
-    `Venue: Velu Mahal, Ramalakshmi Nagar, NH 44, Chennamanayakkanpatti, Settinaickenpatti, Tamil Nadu 624004` +
-    shareUrl;
+    `💍 We’re Getting Married! 💍\n\n` +
+    `*H. Mohamed Hanifa* ❤️ *P. Parish Fathima*\n\n` +
+    `Kanmani Masala & Dall Mill is delighted to share this special milestone with you!\n\n` +
+    `✨ Please find our wedding invitation and event details here:\n\n` +
+    `🔗 ${inviteUrl}\n\n` +
+    `We’d be happy to have you be a part of our celebration.`;
   window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
 });
 
